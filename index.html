@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9B8AA8">
+  <meta name="description" content="科宇集團公務車借還登記系統">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="科宇公務車">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon-192.png">
+
+  <title>科宇公務車</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="offlineBar">目前離線中，資料可能不是最新，請連上網路後按「重新整理」</div>
+
+  <header>
+    <button id="backBtn" onclick="showRegionList()">← 返回區域</button>
+    <img class="logo" src="logo.png" alt="科宇集團">
+    <span id="headerTitle">公務車登記系統</span>
+  </header>
+
+  <div id="refreshBar">
+    <span id="countText">共 0 個區域</span>
+    <button id="refreshBtn" onclick="loadCars()">重新整理</button>
+  </div>
+
+  <div id="loading">
+    <div class="carLoadingTrack">
+      <img class="carLoadingIcon" src="car-icon.png" alt="機車">
+    </div>
+    載入中…
+  </div>
+
+  <div id="regionGrid"></div>
+  <div id="carGrid" style="display:none;"></div>
+
+  <div id="empty">目前沒有資料</div>
+
+  <div class="overlay" id="startOverlay">
+    <div class="sheet">
+      <h2 id="startTitle">上車登記</h2>
+      <div class="sub">請輸入您的姓名與儀表板上的里程數</div>
+      <div id="startWarnBox"></div>
+      <label>姓名</label>
+      <input type="text" id="startDriver" placeholder="請輸入姓名">
+      <label>目的地</label>
+      <input type="text" id="startDest" placeholder="例：台中">
+      <label>上車里程數（儀表板）</label>
+      <input type="number" id="startMileage" placeholder="例：24525" inputmode="numeric">
+      <div id="startErr" style="display:none;color:#c62828;font-size:13px;margin-top:8px;"></div>
+      <div class="btn-row">
+        <button class="secondary" onclick="closeModal('startOverlay')">取消</button>
+        <button class="primary" onclick="submitStart()">送出</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="endOverlay">
+    <div class="sheet">
+      <h2 id="endTitle">回車登記</h2>
+      <div class="sub" id="endSub">請輸入回到公司時的里程數</div>
+      <div id="endWarnBox"></div>
+      <label>回車里程數（儀表板）</label>
+      <input type="number" id="endMileage" placeholder="例：24576" inputmode="numeric">
+      <label>加油費（選填）</label>
+      <input type="number" id="fuelCost" placeholder="沒有加油可留空" inputmode="numeric">
+      <label>停車費（選填）</label>
+      <input type="number" id="parkingFee" placeholder="沒有停車費可留空" inputmode="numeric">
+      <label>同行者（選填）</label>
+      <input type="text" id="companion" placeholder="例：李小華">
+      <label>備註（選填）</label>
+      <input type="text" id="note" placeholder="例：私">
+      <div id="endErr" style="display:none;color:#c62828;font-size:13px;margin-top:8px;"></div>
+      <div class="btn-row">
+        <button class="secondary" onclick="closeModal('endOverlay')">取消</button>
+        <button class="primary end" onclick="submitEnd()">送出</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

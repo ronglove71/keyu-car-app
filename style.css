@@ -1,0 +1,278 @@
+:root {
+  --green: #2e7d32;
+  --green-bg: #e8f5e9;
+  --orange: #e65100;
+  --orange-bg: #fff3e0;
+  --gray: #757575;
+  --blue: #1565c0;
+  --brand: #A6BE9D;
+  --brand-dark: #3B5F30;
+  --warn: #ef6c00;
+  --warn-bg: #fff8e1;
+  --danger: #c62828;
+  --danger-bg: #fdecea;
+  --info: #6a1b9a;
+  --info-bg: #f3e5f5;
+}
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #212121;
+  margin: 0;
+  background: #EEF4E1 url("bg.jpg") center center / cover no-repeat fixed;
+  min-height: 100%;
+  /* 支援 iOS PWA 頂部安全區域 */
+  padding-top: env(safe-area-inset-top);
+}
+header {
+  background: var(--brand);
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+header img.logo {
+  height: 34px;
+  width: auto;
+}
+#backBtn {
+  position: absolute;
+  left: 12px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  display: none;
+}
+#refreshBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--gray);
+}
+#refreshBtn {
+  border: none;
+  background: none;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+#regionGrid, #carGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 10px 14px 24px;
+}
+.card {
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.card.region {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.card.available {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.card.inuse {
+  background: var(--orange-bg);
+  color: var(--orange);
+}
+.plate, .region-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.status-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.detail {
+  font-size: 12px;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+.warn-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.warn-tag.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.warn-tag.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.warn-tag.info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+#empty {
+  text-align: center;
+  color: var(--gray);
+  padding: 40px 20px;
+  display: none;
+}
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 10;
+}
+.overlay.show { display: flex; }
+.sheet {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px 16px 0 0;
+  padding: 20px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  animation: up 0.2s ease-out;
+}
+@keyframes up { from { transform: translateY(20px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+.sheet h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.sheet .sub {
+  color: var(--gray);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+#startWarnBox, #endWarnBox {
+  display: none;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+#startWarnBox.danger, #endWarnBox.danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+button.primary {
+  flex: 1;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+button.secondary {
+  flex: 1;
+  background: #eee;
+  color: #333;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button.primary.end {
+  background: var(--orange);
+}
+#toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323232;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 20;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--gray);
+  display: none;
+}
+.carLoadingTrack {
+  width: 160px;
+  height: 68px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  position: relative;
+}
+.carLoadingIcon {
+  position: absolute;
+  top: 2px;
+  left: -100px;
+  width: 100px;
+  height: auto;
+  animation: carDrive 1.6s linear infinite;
+}
+@keyframes carDrive {
+  from { left: -100px; }
+  to { left: 160px; }
+}
+
+/* 離線提示條 */
+#offlineBar {
+  display: none;
+  background: #6a4c93;
+  color: #fff;
+  text-align: center;
+  font-size: 12.5px;
+  padding: 6px;
+}
+#offlineBar.show { display: block; }
